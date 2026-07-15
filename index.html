@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Er Xi Atelier</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Lato:wght@300;400;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#F5F1E8;
+    --khaki:#C7BC9C;
+    --green:#2B3627;
+    --charcoal:#232320;
+    --brass:#A98B4F;
+    --line: rgba(35,35,32,0.14);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--cream);
+    color:var(--charcoal);
+    font-family:'Lato', sans-serif;
+    font-weight:400;
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+  h1,h2,h3, .display{
+    font-family:'Fraunces', serif;
+    font-weight:500;
+    letter-spacing:-0.01em;
+  }
+  .eyebrow{
+    font-family:'Lato', sans-serif;
+    text-transform:uppercase;
+    letter-spacing:0.22em;
+    font-size:0.7rem;
+    font-weight:700;
+    color:var(--green);
+    opacity:0.75;
+  }
+  a{color:inherit; text-decoration:none;}
+  .wrap{max-width:1180px; margin:0 auto; padding:0 32px;}
+
+  /* NAV */
+  nav{
+    position:sticky; top:0; z-index:50;
+    background:rgba(245,241,232,0.88);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  nav .wrap{
+    display:flex; align-items:center; justify-content:space-between;
+    padding-top:18px; padding-bottom:18px;
+  }
+  .logo{font-family:'Fraunces', serif; font-size:1.3rem; font-weight:600;}
+  .logo em{font-style:italic; font-weight:400; color:var(--brass);}
+  .navlinks{display:flex; gap:32px; font-size:0.85rem; letter-spacing:0.03em;}
+  .navlinks a{opacity:0.75; transition:opacity 0.2s ease;}
+  .navlinks a:hover{opacity:1;}
+  .nav-cta{
+    border:1px solid var(--charcoal); border-radius:999px;
+    padding:9px 20px; font-size:0.8rem; letter-spacing:0.04em;
+    transition:all 0.25s ease;
+  }
+  .nav-cta:hover{background:var(--charcoal); color:var(--cream);}
+
+  /* HERO */
+  .hero{
+    padding:100px 0 90px;
+    display:grid;
+    grid-template-columns:1.15fr 0.85fr;
+    gap:60px;
+    align-items:center;
+  }
+  .hero h1{
+    font-size:clamp(2.6rem, 5.5vw, 4.4rem);
+    line-height:1.04;
+    margin:18px 0 26px;
+  }
+  .hero h1 .accent{font-style:italic; color:var(--green);}
+  .hero p.lede{
+    font-size:1.08rem; max-width:440px; opacity:0.82; margin-bottom:34px;
+  }
+  .hero-ctas{display:flex; gap:16px; flex-wrap:wrap;}
+  .btn{
+    display:inline-block; padding:14px 28px; border-radius:2px;
+    font-size:0.85rem; letter-spacing:0.05em; font-weight:700;
+    text-transform:uppercase; transition:all 0.25s ease; border:1px solid transparent;
+  }
+  .btn-primary{background:var(--green); color:var(--cream);}
+  .btn-primary:hover{background:var(--charcoal);}
+  .btn-ghost{border-color:var(--charcoal); color:var(--charcoal);}
+  .btn-ghost:hover{background:var(--charcoal); color:var(--cream);}
+
+  /* Stationery card */
+  .card-stage{position:relative; height:420px;}
+  .stationery{
+    position:absolute; width:290px; background:#fff;
+    border:1px solid var(--line);
+    padding:38px 32px;
+    box-shadow:0 20px 45px rgba(35,35,32,0.14);
+    top:50%; left:50%;
+    transform:translate(-50%,-50%) rotate(-3deg);
+  }
+  .stationery:before{
+    content:"";
+    position:absolute; top:14px; left:14px; right:14px; bottom:14px;
+    border:1px solid var(--khaki);
+  }
+  .stationery .mark{
+    font-family:'Fraunces', serif; font-style:italic; font-size:2.4rem; color:var(--brass);
+    line-height:1;
+  }
+  .stationery blockquote{
+    font-family:'Fraunces', serif; font-style:italic; font-size:1.18rem;
+    margin:18px 0 22px; min-height:96px; transition:opacity 0.4s ease;
+  }
+  .stationery footer{
+    font-size:0.72rem; text-transform:uppercase; letter-spacing:0.15em; opacity:0.6;
+  }
+  .stamp{
+    position:absolute; width:120px; height:120px; border-radius:50%;
+    border:1.5px solid var(--green); top:-30px; right:-20px;
+    display:flex; align-items:center; justify-content:center;
+    transform:rotate(12deg);
+    font-family:'Fraunces', serif; font-size:0.72rem; text-align:center;
+    letter-spacing:0.1em; text-transform:uppercase; color:var(--green);
+    background:var(--cream);
+  }
+
+  /* SECTION generic */
+  section{padding:90px 0;}
+  .section-head{max-width:600px; margin-bottom:56px;}
+  .section-head h2{font-size:clamp(1.9rem,3.5vw,2.6rem); margin-top:12px;}
+  .rule{height:1px; background:var(--line); border:none;}
+
+  /* ABOUT */
+  .about{border-top:1px solid var(--line); border-bottom:1px solid var(--line);}
+  .about .wrap{display:grid; grid-template-columns:0.9fr 1.1fr; gap:70px; align-items:start;}
+  .about p{opacity:0.85; margin-bottom:18px; max-width:480px;}
+  .pillars{display:flex; flex-direction:column; gap:26px;}
+  .pillar{display:flex; gap:18px; align-items:baseline;}
+  .pillar .num{font-family:'Fraunces', serif; font-style:italic; font-size:1.1rem; color:var(--brass); min-width:28px;}
+  .pillar h3{font-size:1.05rem; font-weight:600; margin-bottom:4px;}
+  .pillar p{font-size:0.92rem; opacity:0.75; max-width:340px; margin:0;}
+
+  /* SHELF / PRODUCTS */
+  .shelf-scroll{
+    display:flex; gap:24px; overflow-x:auto; padding-bottom:20px;
+    scroll-snap-type:x mandatory;
+  }
+  .shelf-scroll::-webkit-scrollbar{height:5px;}
+  .shelf-scroll::-webkit-scrollbar-thumb{background:var(--khaki);}
+  .product{
+    scroll-snap-align:start;
+    min-width:270px; max-width:270px;
+    background:#fff; border:1px solid var(--line);
+    display:flex; flex-direction:column;
+    transition:transform 0.3s ease, box-shadow 0.3s ease;
+  }
+  .product:hover{transform:translateY(-6px); box-shadow:0 18px 32px rgba(35,35,32,0.12);}
+  .product-cover{
+    height:190px; position:relative; overflow:hidden;
+  }
+  .product-cover svg{width:100%; height:100%; display:block;}
+  .cover-1{background:linear-gradient(160deg, var(--green), #1c2419);}
+  .cover-2{background:linear-gradient(160deg, var(--brass), #7c6339);}
+  .cover-3{background:linear-gradient(160deg, var(--charcoal), #3a3a34);}
+  .cover-4{background:linear-gradient(160deg, var(--khaki), #a89b76); color:var(--charcoal);}
+  .product-body{padding:22px 22px 26px; display:flex; flex-direction:column; flex:1;}
+  .product-tag{font-size:0.68rem; text-transform:uppercase; letter-spacing:0.14em; color:var(--brass); font-weight:700; margin-bottom:8px;}
+  .product-body h3{font-size:1.08rem; margin-bottom:8px;}
+  .product-body p{font-size:0.86rem; opacity:0.75; margin-bottom:18px; flex:1;}
+  .product-link{font-size:0.78rem; font-weight:700; text-transform:uppercase; letter-spacing:0.05em; border-top:1px solid var(--line); padding-top:14px; display:flex; justify-content:space-between; align-items:center;}
+  .product-link:hover{color:var(--green);}
+
+  /* SOCIAL STRIP */
+  .social{background:var(--green); color:var(--cream);}
+  .social .wrap{display:flex; flex-wrap:wrap; gap:40px; justify-content:space-between; align-items:center;}
+  .social h2{color:var(--cream); font-size:clamp(1.6rem,3vw,2.1rem); max-width:400px;}
+  .social-links{display:flex; gap:14px; flex-wrap:wrap;}
+  .social-links a{
+    border:1px solid rgba(245,241,232,0.35); padding:11px 22px; border-radius:999px;
+    font-size:0.82rem; letter-spacing:0.03em; transition:all 0.25s ease;
+  }
+  .social-links a:hover{background:var(--cream); color:var(--green); border-color:var(--cream);}
+
+  /* FOOTER */
+  footer.site{padding:60px 0 40px;}
+  footer.site .wrap{display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:24px;}
+  footer.site .foot-left h3{font-size:1.5rem; margin-bottom:8px;}
+  footer.site .foot-left p{opacity:0.65; font-size:0.88rem; max-width:340px;}
+  footer.site .foot-right{font-size:0.8rem; opacity:0.6; text-align:right;}
+
+  @media (max-width:860px){
+    .hero{grid-template-columns:1fr; gap:70px;}
+    .card-stage{height:340px;}
+    .about .wrap{grid-template-columns:1fr;}
+    .navlinks{display:none;}
+    footer.site .wrap{flex-direction:column; align-items:flex-start;}
+    footer.site .foot-right{text-align:left;}
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{transition:none !important;}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="logo">Er Xi <em>Atelier</em></div>
+    <div class="navlinks">
+      <a href="#about">Studio</a>
+      <a href="#shop">Shop</a>
+      <a href="#follow">Follow</a>
+    </div>
+    <a class="nav-cta" href="https://payhip.com/ErxiAtlier" target="_blank">Shop the Studio</a>
+  </div>
+</nav>
+
+<header class="hero wrap">
+  <div>
+    <span class="eyebrow">Content &amp; digital product studio</span>
+    <h1>Quiet design,<br><span class="accent">intentional</span> living.</h1>
+    <p class="lede">Er Xi Atelier makes Canva templates, guided ebooks, and quiet-luxury tools for people building a slower, more considered life and business.</p>
+    <div class="hero-ctas">
+      <a class="btn btn-primary" href="https://payhip.com/ErxiAtlier" target="_blank">Shop Templates &amp; Ebooks</a>
+      <a class="btn btn-ghost" href="https://www.tiktok.com/@er___xi" target="_blank">@er___xi on TikTok</a>
+    </div>
+  </div>
+  <div class="card-stage">
+    <div class="stationery">
+      <div class="stamp">Est. Er Xi<br>Atelier</div>
+      <div class="mark">&ldquo;</div>
+      <blockquote id="quote">Present over perfect. Always.</blockquote>
+      <footer>— from the studio notes</footer>
+    </div>
+  </div>
+</header>
+
+<section class="about" id="about">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow">The Studio</span>
+      <h2>Made slowly, on purpose.</h2>
+      <p>Er Xi Atelier began as a place to put down the quotes, layouts, and small systems that make daily life feel less scattered. It's grown into a working studio — half journal, half shop — for anyone designing their own version of a considered life.</p>
+      <p>Every template and guide is built the way we'd want to use it ourselves: clean enough to customize in an afternoon, warm enough to still feel personal.</p>
+    </div>
+    <div class="pillars">
+      <div class="pillar">
+        <span class="num">i.</span>
+        <div><h3>Design, not decoration</h3><p>Canva templates built to be edited, not just admired.</p></div>
+      </div>
+      <div class="pillar">
+        <span class="num">ii.</span>
+        <div><h3>Words that stay with you</h3><p>Ebooks and prompts for slowing down and paying attention.</p></div>
+      </div>
+      <div class="pillar">
+        <span class="num">iii.</span>
+        <div><h3>Built for real use</h3><p>Real estate, fashion, and lifestyle tools made for working creatives.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="shop">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Shop the Studio</span>
+      <h2>From the shelf.</h2>
+    </div>
+    <div class="shelf-scroll">
+
+      <div class="product">
+        <div class="product-cover cover-1">
+          <svg viewBox="0 0 300 190" xmlns="http://www.w3.org/2000/svg">
+            <rect width="300" height="190" fill="none"/>
+            <g stroke="#F5F1E8" stroke-width="1.4" fill="none" opacity="0.9">
+              <path d="M150 55 C150 48 140 43 118 43 C96 43 86 48 86 55 L86 148 C86 141 96 137 118 137 C140 137 150 141 150 148 Z"/>
+              <path d="M150 55 C150 48 160 43 182 43 C204 43 214 48 214 55 L214 148 C214 141 204 137 182 137 C160 137 150 141 150 148 Z"/>
+              <line x1="150" y1="55" x2="150" y2="148"/>
+              <line x1="98" y1="65" x2="136" y2="65" opacity="0.55"/>
+              <line x1="98" y1="76" x2="130" y2="76" opacity="0.55"/>
+              <line x1="98" y1="87" x2="134" y2="87" opacity="0.55"/>
+              <line x1="164" y1="65" x2="202" y2="65" opacity="0.55"/>
+              <line x1="164" y1="76" x2="196" y2="76" opacity="0.55"/>
+            </g>
+            <text x="150" y="30" text-anchor="middle" font-family="Fraunces, serif" font-style="italic" font-size="26" fill="#A98B4F">&#8220; &#8221;</text>
+          </svg>
+        </div>
+        <div class="product-body">
+          <span class="product-tag">Quote Ebook</span>
+          <h3>Present Over Perfect</h3>
+          <p>A collection of quotes and reflections for choosing presence over polish, one page at a time.</p>
+          <a class="product-link" href="https://payhip.com/ErxiAtlier" target="_blank">Shop on Payhip <span>→</span></a>
+        </div>
+      </div>
+
+      <div class="product">
+        <div class="product-cover cover-2">
+          <svg viewBox="0 0 300 190" xmlns="http://www.w3.org/2000/svg">
+            <g stroke="#F5F1E8" stroke-width="1.2" fill="none" opacity="0.85">
+              <rect x="75" y="35" width="150" height="120" rx="2"/>
+              <line x1="75" y1="65" x2="225" y2="65" opacity="0.5"/>
+              <line x1="130" y1="65" x2="130" y2="155" opacity="0.5"/>
+              <rect x="90" y="78" width="26" height="26" opacity="0.6"/>
+              <rect x="146" y="78" width="62" height="12" opacity="0.6"/>
+              <rect x="146" y="98" width="45" height="8" opacity="0.45"/>
+              <rect x="90" y="118" width="118" height="8" opacity="0.45"/>
+              <rect x="90" y="132" width="80" height="8" opacity="0.45"/>
+            </g>
+            <circle cx="205" cy="150" r="7" fill="#A98B4F"/>
+            <path d="M205 150 L216 161" stroke="#A98B4F" stroke-width="1.6"/>
+          </svg>
+        </div>
+        <div class="product-body">
+          <span class="product-tag">Guide Ebook</span>
+          <h3>Canva with Intention</h3>
+          <p>A guided approach to designing in Canva with purpose — for brands that want to feel considered, not templated.</p>
+          <a class="product-link" href="https://payhip.com/ErxiAtlier" target="_blank">Shop on Payhip <span>→</span></a>
+        </div>
+      </div>
+
+      <div class="product">
+        <div class="product-cover cover-3">
+          <svg viewBox="0 0 300 190" xmlns="http://www.w3.org/2000/svg">
+            <g stroke="#F5F1E8" stroke-width="1.3" fill="none" opacity="0.88">
+              <path d="M95 100 L150 58 L205 100"/>
+              <rect x="105" y="100" width="90" height="55"/>
+              <line x1="150" y1="58" x2="150" y2="100" opacity="0.4"/>
+              <rect x="118" y="112" width="22" height="22"/>
+              <rect x="160" y="112" width="22" height="22"/>
+              <line x1="129" y1="112" x2="129" y2="134" opacity="0.5"/>
+              <line x1="118" y1="123" x2="140" y2="123" opacity="0.5"/>
+              <line x1="171" y1="112" x2="171" y2="134" opacity="0.5"/>
+              <line x1="160" y1="123" x2="182" y2="123" opacity="0.5"/>
+            </g>
+            <circle cx="215" cy="70" r="5" fill="#A98B4F"/>
+          </svg>
+        </div>
+        <div class="product-body">
+          <span class="product-tag">Canva Template</span>
+          <h3>Real Estate Listing Kit</h3>
+          <p>A polished Canva listing template with an interactive preview, built for agents and property managers.</p>
+          <a class="product-link" href="https://payhip.com/ErxiAtlier" target="_blank">Shop on Payhip <span>→</span></a>
+        </div>
+      </div>
+
+      <div class="product">
+        <div class="product-cover cover-4">
+          <svg viewBox="0 0 300 190" xmlns="http://www.w3.org/2000/svg">
+            <g stroke="#232320" stroke-width="1.3" fill="none" opacity="0.8">
+              <circle cx="150" cy="52" r="6"/>
+              <path d="M150 58 L150 68"/>
+              <path d="M150 68 C150 68 110 78 100 100 C96 108 104 112 112 108 L188 108 C196 112 204 108 200 100 C190 78 150 68 150 68 Z"/>
+            </g>
+            <g stroke="#232320" stroke-width="1" fill="none" opacity="0.7">
+              <rect x="128" y="122" width="44" height="26" rx="2"/>
+              <line x1="150" y1="122" x2="150" y2="112" opacity="0.5"/>
+              <circle cx="150" cy="131" r="2.5"/>
+            </g>
+          </svg>
+        </div>
+        <div class="product-body">
+          <span class="product-tag">Brand Kit</span>
+          <h3>Fashion Label Starter Kit</h3>
+          <p>Everything a new label needs to launch its look — lookbook layout, tags, and social templates.</p>
+          <a class="product-link" href="https://payhip.com/ErxiAtlier" target="_blank">Shop on Payhip <span>→</span></a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="social" id="follow">
+  <div class="wrap">
+    <h2>Follow along on the slow build.</h2>
+    <div class="social-links">
+      <a href="https://www.tiktok.com/@er___xi" target="_blank">TikTok — @er___xi</a>
+      <a href="https://www.instagram.com/_tr1xsea/" target="_blank">Instagram</a>
+      <a href="https://ph.pinterest.com/nadaltrixie/" target="_blank">Pinterest</a>
+      <a href="https://payhip.com/ErxiAtlier" target="_blank">Payhip Store</a>
+    </div>
+  </div>
+</section>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-left">
+      <h3>Er Xi Atelier</h3>
+      <p>A dual content and digital product studio for a quieter, more intentional creative life.</p>
+    </div>
+    <div class="foot-right">
+      <p>&copy; 2026 Er Xi Atelier</p>
+      <p>Made with Canva &amp; a little patience.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const quotes = [
+    "Present over perfect. Always.",
+    "Design what you'd actually want to use.",
+    "Slow is a pace, not a delay.",
+    "Made on purpose, not on autopilot."
+  ];
+  let qi = 0;
+  const quoteEl = document.getElementById('quote');
+  setInterval(() => {
+    qi = (qi + 1) % quotes.length;
+    quoteEl.style.opacity = 0;
+    setTimeout(() => {
+      quoteEl.textContent = quotes[qi];
+      quoteEl.style.opacity = 1;
+    }, 400);
+  }, 4000);
+</script>
+
+</body>
+</html>
